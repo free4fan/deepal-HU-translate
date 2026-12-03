@@ -13,6 +13,9 @@
   :EnsureRuLocale` + аналог в `deepl` (ru-RU в начале `system_locales` перед
   install/enable); **`locale-restore`** ([9]/CLI) — снять перевод и вернуть
   OEM-локаль zh-CN (обратная операция).
+- В работе (main, до релиза): батарея (WT_VehicleCenter +
+  WT_VisualizationService) + APK WT_IncallFunBox по текущему JSON (фикс
+  APK≠JSON из v3.1.2-17) → **v3.1.2-18** = v3.1.2-17 + 6 APK/.idsig.
 - История изменений — `CHANGELOG.md`; рабочий контекст и якоря — `MEMORY.md`.
 
 ## Открытые задачи

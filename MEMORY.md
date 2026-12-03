@@ -3,6 +3,20 @@
 Оперативный статус. История — в `CHANGELOG.md`,
 шаги — в `WORKFLOW.md`.
 
+## ЯКОРЬ (03.12) — APK↔JSON согласованность; CJK-wake в WT_VehicleCenter
+
+- v3.1.2-17 (незамечено): APK WT_IncallFunBox был собран из ПРОМЕЖУТОЧНОГО
+  варианта строки (JSON доработали, APK не пересобрали) — APK≠JSON в
+  опубликованном релизе. Фикс 03.12: пересборка APK по текущему JSON
+  (идёт в v3.1.2-18). Вывод: после правки translations/*.json пересобирать
+  ВСЕ затронутые APK (dyn+static), и в проверке релиза сверять значение
+  строки в APK с JSON, а не только файл-состав.
+- WT_VehicleCenter: `voice_custom_wake_work_hint` / `voice_wakeup_hint` —
+  CJK-фразы «你好深蓝»/«深蓝你好» (wake-команды) намеренно в RU + пиньинь,
+  но в `CJK_WHITELIST` validate.py их НЕТ (только Exterior_voice_interaction_
+  title) → validate ругается (2 ошибки) — предсуществующее состояние (HEAD),
+  не регрессия. Решение (whitelist или переформулировать) — у пользователя.
+
 ## ЯКОРЬ (29.10) — adbauth = приложение на ГУ (НЕ программа на ПК); unauthorized → 3.1.1 → AdbAuth.apk → ключ → OTA 3.1.2
 
 Уточнение пользователя (29.10) + исходники `/home/user/projects/deepal-firmware/adbauth`:
