@@ -12,10 +12,11 @@
   ВСЕ затронутые APK (dyn+static), и в проверке релиза сверять значение
   строки в APK с JSON, а не только файл-состав.
 - WT_VehicleCenter: `voice_custom_wake_work_hint` / `voice_wakeup_hint` —
-  CJK-фразы «你好深蓝»/«深蓝你好» (wake-команды) намеренно в RU + пиньинь,
-  но в `CJK_WHITELIST` validate.py их НЕТ (только Exterior_voice_interaction_
-  title) → validate ругается (2 ошибки) — предсуществующее состояние (HEAD),
-  не регрессия. Решение (whitelist или переформулировать) — у пользователя.
+  CJK-фразы «你好深蓝»/«深蓝你好» (wake-команды) намеренно в RU + пиньинь.
+  03.12: добавлены в `CJK_WHITELIST` validate.py (теперь 3 строки WT_
+  VehicleCenter) — validate по WT_VehicleCenter: 0 ошибок. Self-test:
+  новый блок `test_cjk_whitelist` (wake в whitelist + регрессия: CJK вне
+  whitelist'а всё ещё ERROR) — 90/90 → 96/96.
 
 ## ЯКОРЬ (29.10) — adbauth = приложение на ГУ (НЕ программа на ПК); unauthorized → 3.1.1 → AdbAuth.apk → ключ → OTA 3.1.2
 

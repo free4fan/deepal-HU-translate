@@ -6,7 +6,7 @@
   CJK-in-ru: 0. Актуальное — `python3 generate_summary.py`.
 - RRO APK: **100 dynamic + 100 static** (`apks_rro_{min,static}/`), 0 FAIL,
   0 «STRING_TOO_LARGE».
-- `validate.py` (с aapt2 dump по 200 APK): 0 ошибок; self-test — 90/90.
+- `validate.py` (с aapt2 dump по 200 APK): 0 ошибок; self-test — 96/96.
 - Установка: **91 из 100 динамически** (9 AOSP-target — EXCLUDE9, статикой).
 - Релиз: **v3.1.2-17** (deepl/deepl.exe + manage.bat + collect_report.bat +
   targets.txt + оба архива APK; README.md в шапке). Локаль: `manage.bat

@@ -442,11 +442,39 @@ def test_fit() -> None:
     check("non-fit: широкий принят", v is not None, str(r))
 
 
+def test_cjk_whitelist() -> None:
+    print("\n== CJK-whitelist: голосовые wake-команды WT_VehicleCenter ==")
+    import validate as V
+    trans = json.loads((BASE / "translations" / "WT_VehicleCenter.json").read_text())
+    wake = [e for e in trans if e["name"] in (
+        "voice_custom_wake_work_hint", "voice_wakeup_hint")]
+    check("wake-строки найдены в JSON", len(wake) == 2, str([e["name"] for e in wake]))
+    for e in wake:
+        check(f"{e['name']} содержит CJK (wake-команда)", V.has_cjk(e["ru"]))
+    V.errors.clear()
+    V.check_translations({"WT_VehicleCenter": wake})
+    bad = [t for t, _ in V.errors if t.startswith("WT_VehicleCenter/voice_")]
+    check("wake-команды в CJK_WHITELIST (валидатор не ругается)",
+          not bad, str(bad))
+    check("все 3 wake-строки в whitelist'е",
+          all(("WT_VehicleCenter", n) in V.CJK_WHITELIST for n in (
+              "Exterior_voice_interaction_title",
+              "voice_custom_wake_work_hint", "voice_wakeup_hint")),
+          str(sorted(V.CJK_WHITELIST)))
+    # регрессия: CJK НЕ из whitelist'а валидатор должен ловить
+    V.errors.clear()
+    V.check_translations({"TestApp": [{"name": "fake_cjk", "zh": "你好",
+                                       "ru": "Привет 你好", "type": "string"}]})
+    bad = [t for t, _ in V.errors if t == "TestApp/fake_cjk"]
+    check("CJK вне whitelist'а -> ERROR (регрессия)", bool(bad), str(V.errors))
+
+
 def main() -> int:
     test_specs()
     test_guard()
     test_fit()
     test_wake()
+    test_cjk_whitelist()
     test_parse_repair()
     test_styled()
     test_aapt2_limit()

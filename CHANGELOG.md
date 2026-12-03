@@ -18,9 +18,13 @@
 - Все 6 APK (dyn+static × 3) пересобраны с idsig.
 - Проверка: `validate.py --app` — WT_VisualizationService 0 ошибок;
   WT_VehicleCenter — 2 предсуществующие (в HEAD, не из WIP) CJK-ошибки по
-  wake-фразам «你好深蓝» в `voice_custom_wake_work_hint`/`voice_wakeup_hint`
-  (CJK-wake-слово намеренное, с пиньинем; в `CJK_WHITELIST` их нет — только
-  `Exterior_voice_interaction_title`; решение — у пользователя).
+  wake-фразам «你好深蓝» в `voice_custom_wake_work_hint`/`voice_wakeup_hint`.
+- **03.12 (тот же день): голосовые wake-команды в исключение.**
+  `CJK_WHITELIST` validate.py: + `voice_custom_wake_work_hint` и
+  `voice_wakeup_hint` (теперь 3 строки WT_VehicleCenter). `validate.py
+  --app WT_VehicleCenter` → 0 ошибок. Self-test: блок `test_cjk_whitelist`
+  (wake-строки в whitelist'е + регрессия «CJK вне whitelist'а → ERROR») —
+  90/90 → 96/96. Не влияет на релизный архив (validate.py в нём не входит).
 - Следующий релиз **v3.1.2-18** = v3.1.2-17 + эти 6 APK/.idsig.
 
 ## [2026-11-04] — перевод: 25 строк укорочены под UI (3 приложения) — **v3.1.2-17**
